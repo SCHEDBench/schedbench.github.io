@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCHEDBench: A Benchmark for Evaluating LLM Constraint Faithfulness in Natural-Language Combinatorial Scheduling</title>
+<meta name="description" content="Do language models follow the same scheduling constraints when the wording changes? SCHEDBench evaluates 13 models across 1,132 scheduling problems. Findings of EMNLP 2026.">
+<link rel="canonical" href="https://schedbench.github.io/">
+<meta property="og:image" content="https://arxiv.org/html/2608.00991v2/u_p_g.png"><meta property="og:title" content="SCHEDBench: A Benchmark for Evaluating LLM Constraint Faithfulness in Natural-Language Combinatorial Scheduling">
+<meta name="citation_title" content="SCHEDBench: A Benchmark for Evaluating LLM Constraint Faithfulness in Natural-Language Combinatorial Scheduling"><meta name="citation_author" content="Sharma, Shrenil Shaun"><meta name="citation_author" content="Sharma, Avi"><meta name="citation_publication_date" content="2026/10"><meta name="citation_pdf_url" content="https://aclanthology.org/2026.findings-emnlp.852.pdf">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#414141;font:17px/1.6 'Noto Sans',Arial,sans-serif}a{color:#1479be;text-decoration:none}a:hover{text-decoration:underline}section,figure{width:min(92%,790px);margin:48px auto}.hero,figure{width:min(92%,990px);text-align:center}.hero{margin:60px auto 35px;font:20px/1.5 'Google Sans',Arial,sans-serif}h1,h2{color:#303030;text-wrap:balance;line-height:1.14}h1{font-size:clamp(30px,4.1vw,46px);letter-spacing:-.035em;margin:0 auto 14px}h2{text-align:center;font-size:32px}sup{font-size:.65em}small{font-size:15px}.venue{margin:18px auto 10px;font-weight:500}.links{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:20px}.links a,button{background:#353535;color:white;border:0;border-radius:2em;padding:8px 18px;font:16px/1.5 Arial;cursor:pointer}.links a:hover,button:hover{background:#151515;text-decoration:none}img{max-width:100%;height:auto}figcaption{max-width:810px;margin:12px auto;font:20px/1.45 'Google Sans',Arial,sans-serif}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 5px;text-align:left;border-bottom:1px solid #ddd}tbody th{font-weight:400}td{width:29%;text-align:right}td span{display:block;padding:3px 6px;background:linear-gradient(to right,#d4eaf9 var(--rate),transparent var(--rate))}td+td span{background:linear-gradient(to right,#ffe1bd var(--rate),transparent var(--rate))}tbody tr:last-child th,tbody tr:last-child td{font-weight:bold;border-top:2px solid #555}pre,blockquote{background:#f5f5f5;padding:20px;margin:14px 0;overflow:auto}pre{font:14px/1.55 monospace}blockquote{border-left:3px solid #2584bd}#BibTeX h2{text-align:left}footer{background:#fafafa;text-align:center;padding:36px 5%;font-size:14px}summary{cursor:pointer;color:#1479be}button{font-size:14px;padding:6px 14px}@media(max-width:600px){.hero{margin-top:32px;font-size:18px}body{font-size:16px}table{font-size:13px}figcaption{font-size:17px}td{width:26%}.links a{padding:7px 13px}}
+</style></head><body><main>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">SCHEDBench: A Benchmark for Evaluating LLM Constraint Faithfulness in Natural-Language Combinatorial Scheduling</h1>
+<div class="venue">Findings of EMNLP 2026</div>
+<div class="publication-authors"><a href="https://aclanthology.org/people/shrenil-shaun-sharma/">Shrenil Shaun Sharma</a><sup>1,*</sup>, <a href="https://aclanthology.org/people/avi-sharma/">Avi Sharma</a><sup>2,*</sup></div>
+<div><sup>1</sup>Independent Researcher &nbsp; <sup>2</sup>University of California, Berkeley</div><small>* Equal contribution</small>
+<nav class="links" aria-label="Project resources"><a href="https://aclanthology.org/2026.findings-emnlp.852.pdf">Paper</a>
+<a href="https://aclanthology.org/2026.findings-emnlp.852/">ACL Anthology</a>
+<a href="https://arxiv.org/abs/2608.00991">arXiv</a>
+<a href="https://github.com/SCHEDBench/SCHEDBench_Datagen">Code</a>
+<a href="https://huggingface.co/datasets/SCHEDBench/SCHEDBench">Dataset</a></nav></div></div></div></div></section>
+<figure><a href="https://arxiv.org/html/2608.00991v2/u_p_g.png"><img src="https://arxiv.org/html/2608.00991v2/u_p_g.png" alt="SCHEDBench generation pipeline from canonical scheduling problems to natural-language variants and evaluation. Open the full figure."></a><figcaption>Can a language model still produce a valid schedule when the same constraints appear in a different order or use different words?</figcaption></figure>
+<section><h2>Abstract</h2><p>This paper introduces SCHEDBench, a natural-language benchmark for evaluating combinatorial scheduling constraint faithfulness under surface-form variation. Grounded in canonical scheduling instances and solver-derived feasibility and optimality, SCHEDBench assesses whether large language models (LLMs) generate schedules with the same constraint-feasible behavior across varied natural-language (NL) surface forms. SCHEDBench spans 1,132 instances across job-shop scheduling problems (JSP), single and multi-mode resource-constrained project scheduling problems (RCPSP), nurse rostering/scheduling, and curriculum timetabling problems of varying difficulty. Instances are templated into natural language problems using domain-specific templates, themed entities, lexical-syntactic template rephrasing, and constraint-level surface-form variation—with reference solutions verified for feasibility and objective optimality. Across thirteen frontier and open-weight LLMs, we find that models are not reliably invariant to semantically equivalent renderings of the same scheduling problem. Surface-form variation reduces feasibility and induces above-noise shifts in per-instance hard-constraint violations on matched instances. Among the tested isolated axes, constraint reordering yields the clearest above-noise sensitivity.</p></section>
+<section><h2>One problem, five renderings</h2><p>SCHEDBench contains 1,132 problems across six families covering job shops, single-mode and multi-mode project scheduling, course timetabling, and two nurse rostering collections. Each problem has five descriptions. We vary the order of constraints, the names of entities, and the wording of each rule, first separately and then together.</p>
+<p>For example, these two instructions impose the same requirement on a job shop.</p><blockquote>Operation 2 of Job A must run on Machine 3 for five time units.<br><br>For five time units, Machine 3 is occupied by the second operation of Job A.</blockquote>
+<p>A schedule is feasible if it satisfies every hard constraint. For feasible schedules, we also compare the objective value with an optimal or best-known reference.</p></section>
+<section><h2>How much does wording matter?</h2><p>Across 13 models, mean feasibility fell from <strong>26.1% to 21.5%</strong> when all three variations were applied to the same 470 problems. The effect differed by model. GPT-5.5 fell by 22.5 percentage points, while several models showed small gains.</p>
+<table aria-label="Feasibility on 470 matched problems"><thead><tr><th>Model</th><th>Plain (v1)</th><th>Full variation (v4)</th></tr></thead><tbody><tr><th scope="row">GPT-5.5</th><td><span style="--rate:84.0%">84.0%</span></td><td><span style="--rate:61.5%">61.5%</span></td></tr>
+<tr><th scope="row">Gemini 3 Flash Preview</th><td><span style="--rate:52.1%">52.1%</span></td><td><span style="--rate:37.2%">37.2%</span></td></tr>
+<tr><th scope="row">Qwen3.5 27B</th><td><span style="--rate:39.8%">39.8%</span></td><td><span style="--rate:34.7%">34.7%</span></td></tr>
+<tr><th scope="row">Qwen3.5 397B</th><td><span style="--rate:38.7%">38.7%</span></td><td><span style="--rate:32.1%">32.1%</span></td></tr>
+<tr><th scope="row">Qwen3.5 122B</th><td><span style="--rate:28.9%">28.9%</span></td><td><span style="--rate:23.6%">23.6%</span></td></tr>
+<tr><th scope="row">Claude Opus 4.6</th><td><span style="--rate:18.3%">18.3%</span></td><td><span style="--rate:13.2%">13.2%</span></td></tr>
+<tr><th scope="row">Claude Sonnet 4.6</th><td><span style="--rate:18.1%">18.1%</span></td><td><span style="--rate:18.3%">18.3%</span></td></tr>
+<tr><th scope="row">GPT-5.4</th><td><span style="--rate:11.5%">11.5%</span></td><td><span style="--rate:8.5%">8.5%</span></td></tr>
+<tr><th scope="row">Gemini 3.1 Flash Lite</th><td><span style="--rate:10.2%">10.2%</span></td><td><span style="--rate:8.9%">8.9%</span></td></tr>
+<tr><th scope="row">Llama 3.3 70B</th><td><span style="--rate:10.0%">10.0%</span></td><td><span style="--rate:10.2%">10.2%</span></td></tr>
+<tr><th scope="row">GPT-5.4 mini</th><td><span style="--rate:9.8%">9.8%</span></td><td><span style="--rate:10.2%">10.2%</span></td></tr>
+<tr><th scope="row">Claude Haiku 4.5</th><td><span style="--rate:9.6%">9.6%</span></td><td><span style="--rate:10.9%">10.9%</span></td></tr>
+<tr><th scope="row">Llama 4 Maverick</th><td><span style="--rate:8.5%">8.5%</span></td><td><span style="--rate:9.6%">9.6%</span></td></tr>
+<tr><th scope="row">Mean across models</th><td><span style="--rate:26.1%">26.1%</span></td><td><span style="--rate:21.5%">21.5%</span></td></tr></tbody></table>
+<small>Share of schedules satisfying every hard constraint. Both columns use the same 0–100% scale. See Tables 9 and 11 in the <a href="https://arxiv.org/html/2608.00991v2">arXiv paper</a>.</small>
+<p>When we changed one feature at a time, reordering the constraints produced the clearest changes in violation rates beyond ordinary run-to-run variation.</p></section>
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{sharma-sharma-2026-schedbench,
+  title = {{SCHEDBench}: A Benchmark for Evaluating {LLM} Constraint Faithfulness in Natural-Language Combinatorial Scheduling},
+  author = {Sharma, Shrenil Shaun and Sharma, Avi},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year = {2026},
+  address = {Budapest, Hungary},
+  publisher = {Association for Computational Linguistics},
+  pages = {18032--18052},
+  doi = {10.18653/2026.findings-emnlp.852},
+  url = {https://aclanthology.org/2026.findings-emnlp.852/}
+}</code></pre><button onclick="navigator.clipboard.writeText(document.querySelector('pre code').textContent).then(()=>this.textContent='Copied',()=>this.textContent='Select the citation above to copy')">Copy BibTeX</button></div></section></main>
+<footer>Website adapted from <a href="https://nerfies.github.io/">Nerfies</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br>Figure, abstract and results from <a href="https://aclanthology.org/2026.findings-emnlp.852/">Sharma and Sharma (2026)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer></body></html>
